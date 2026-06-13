@@ -1,0 +1,146 @@
+import { FiCamera, FiFilm, FiHeart, FiSun, FiBriefcase, FiSmartphone } from 'react-icons/fi';
+
+export const services = [
+  {
+    id: 'wedding-photography',
+    icon: FiCamera,
+    title: 'Wedding Photography',
+    tagline: 'Every Emotion, Eternally Framed',
+    shortDesc: 'Timeless images that capture the emotion, beauty, and magic of your wedding day.',
+    description:
+      'Our wedding photography is more than clicking pictures — it is storytelling through light, composition, and emotion. We blend photojournalistic candor with artistic portraiture to deliver a complete visual narrative of your day.',
+    image: '/images/portfolio/wedding_1.jpg',
+    color: '#d4af37',
+    included: [
+      'Full-day coverage (12 hours)',
+      '2 professional photographers',
+      '800+ edited high-resolution images',
+      'Online gallery with download',
+      'Complimentary engagement session',
+      'Premium print album (optional)',
+    ],
+    deliverables: '800–1200 edited photos delivered within 3–4 weeks',
+    startingAt: '₹ On Request',
+  },
+  {
+    id: 'wedding-films',
+    icon: FiFilm,
+    title: 'Wedding Films',
+    tagline: 'Your Love Story, Cinematic',
+    shortDesc: 'Hollywood-grade cinematic wedding films that you will treasure for generations.',
+    description:
+      'Crafted like a short film, our wedding cinematography captures the raw emotions, vows, laughter, and tears with cinematic precision. From the 3-minute highlight reel to the full feature film, every cut is intentional.',
+    image: '/images/portfolio/wedding_2.jpg',
+    color: '#c0a030',
+    included: [
+      'Full-day videography (12 hours)',
+      '2 cinema-grade camera operators',
+      '5–7 min cinematic highlight film',
+      'Full ceremony & reception edits',
+      'Drone aerial footage',
+      'Teaser (60 seconds) within 1 week',
+    ],
+    deliverables: 'Teaser in 7 days, full film in 6–8 weeks',
+    startingAt: '₹ On Request',
+  },
+  {
+    id: 'pre-wedding',
+    icon: FiHeart,
+    title: 'Pre-Wedding Shoots',
+    tagline: 'Before The Forever Begins',
+    shortDesc: 'Romantic, editorial-style pre-wedding sessions at stunning locations.',
+    description:
+      'Our pre-wedding sessions are designed to tell the unique story of your relationship — your inside jokes, your chemistry, your love — in stunning visual poetry. We travel to the most beautiful locations to create images worthy of a magazine.',
+    image: '/images/portfolio/prewedding_1.jpg',
+    color: '#d4af37',
+    included: [
+      '4–6 hour dedicated session',
+      '1–2 scenic locations',
+      '150+ edited photographs',
+      'Online gallery delivery',
+      'Wardrobe & location consultation',
+      'Professional prints available',
+    ],
+    deliverables: '150–200 edited images within 2 weeks',
+    startingAt: '₹ On Request',
+  },
+  {
+    id: 'drone',
+    icon: FiSun,
+    title: 'Drone Cinematography',
+    tagline: 'Breathtaking Aerial Perspectives',
+    shortDesc: 'Licensed drone pilots capturing your venue and moments from the sky.',
+    description:
+      'Add a dramatic cinematic dimension to your wedding coverage with our licensed drone cinematography. From sweeping aerial vistas to intimate flyovers, our drone footage transforms your wedding film into an epic production.',
+    image: '/images/portfolio/drone_1.jpg',
+    color: '#b8962e',
+    included: [
+      'Licensed & insured drone pilots',
+      'Cinema 4K aerial footage',
+      'Venue flyover shots',
+      'Aerial couple portraits',
+      'Integration with main film',
+      'Raw footage delivery',
+    ],
+    deliverables: 'Included in wedding film package or standalone',
+    startingAt: '₹ On Request',
+  },
+  {
+    id: 'corporate',
+    icon: FiBriefcase,
+    title: 'Corporate & Commercial',
+    tagline: 'Brand Stories, Powerfully Told',
+    shortDesc: 'High-impact photography and videography for brands that demand excellence.',
+    description:
+      'We bring the same cinematic excellence to commercial projects — product campaigns, corporate events, brand films, and executive portraits. Our commercial work is featured by leading brands across India.',
+    image: '/images/portfolio/commercial_1.jpg',
+    color: '#d4af37',
+    included: [
+      'Creative direction & concept',
+      'Professional studio setup',
+      'Product & lifestyle photography',
+      'Corporate event coverage',
+      'Brand film production',
+      'Social media content package',
+    ],
+    deliverables: 'Custom timeline based on project scope',
+    startingAt: '₹ On Request',
+  },
+  {
+    id: 'social-media',
+    icon: FiSmartphone,
+    title: 'Social Media Content',
+    tagline: 'Content That Converts',
+    shortDesc: 'Scroll-stopping visual content engineered for Instagram, YouTube, and beyond.',
+    description:
+      'In the age of visual social media, your content is your brand. We create high-quality, on-brand content designed specifically for your social platforms — reels, stories, posts, and short-form videos that grow your audience.',
+    image: '/images/portfolio/events_1.jpg',
+    color: '#c0a030',
+    included: [
+      'Platform-specific content strategy',
+      'Reels & short-form videos',
+      'Professional photo content',
+      'Thumbnail and cover designs',
+      'Monthly content packages',
+      'Post-production & color grading',
+    ],
+    deliverables: 'Weekly or monthly content batch delivery',
+    startingAt: '₹ On Request',
+  },
+];
+
+export const process = [
+  { step: 1, title: 'Discovery Call', desc: 'We listen to your vision, understand your story, and learn what makes your love unique.' },
+  { step: 2, title: 'Planning & Prep', desc: 'Shot lists, location scouting, timeline building, and wardrobe consultation to ensure a perfect day.' },
+  { step: 3, title: 'Shoot Day', desc: 'We arrive early, stay professional, and capture every real, unscripted moment with precision.' },
+  { step: 4, title: 'Cinematic Editing', desc: 'Our post-production team applies meticulous color grading, retouching, and storytelling craft.' },
+  { step: 5, title: 'Final Delivery', desc: 'Your gallery goes live. Your film is delivered. Your forever begins.' },
+];
+
+export const faqs = [
+  { q: 'How far in advance should I book?', a: 'We recommend booking 6–12 months in advance for wedding season dates. Popular dates fill up fast — contact us early to check availability.' },
+  { q: 'Do you travel for destination weddings?', a: 'Absolutely! We love destination weddings. Travel fees apply for shoots outside our base city. Contact us for a custom quote.' },
+  { q: 'How long until I receive my photos and films?', a: 'Preview images in 48 hours. Full gallery in 3–4 weeks. Wedding films are delivered in 6–8 weeks with a teaser within 7 days.' },
+  { q: 'Do you provide raw/unedited files?', a: 'We deliver only our best, professionally edited work. Raw files are not included in standard packages but can be discussed on special request.' },
+  { q: 'What is your payment policy?', a: 'A 30% retainer secures your date. The balance is due 7 days before your event. We accept bank transfer, UPI, and card payments.' },
+];
