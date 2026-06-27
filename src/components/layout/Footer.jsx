@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
+import { memo } from 'react';
 import { FiInstagram, FiYoutube, FiFacebook, FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
-import { motion } from 'framer-motion';
 
 const footerLinks = {
   Services: [
@@ -20,12 +20,12 @@ const footerLinks = {
 };
 
 const socialLinks = [
-  { icon: FiInstagram, label: 'Instagram', href: 'https://instagram.com/chiragediting' },
+  { icon: FiInstagram, label: 'Instagram', href: 'https://www.instagram.com/chirageditings?igsh=MTgwMnhsZnRydmxjeg%3D%3D&utm_source=qr' },
   { icon: FiYoutube, label: 'YouTube', href: 'https://youtube.com/@chiragediting' },
   { icon: FiFacebook, label: 'Facebook', href: 'https://facebook.com/chiragediting' },
 ];
 
-export default function Footer() {
+const Footer = memo(function Footer() {
   const year = new Date().getFullYear();
 
   return (
@@ -72,7 +72,7 @@ export default function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={label}
+                  aria-label={`Follow us on ${label}`}
                   style={{
                     width: 36, height: 36,
                     border: '1px solid var(--border-gold)',
@@ -155,6 +155,7 @@ export default function Footer() {
                 <a
                   key={label}
                   href={href}
+                  aria-label={label}
                   style={{
                     display: 'flex', alignItems: 'center', gap: '12px',
                     fontFamily: 'Inter, sans-serif',
@@ -176,6 +177,7 @@ export default function Footer() {
               href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20would%20like%20to%20book%20Chirag%20Editings"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Contact us on WhatsApp"
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: '8px',
                 marginTop: '24px',
@@ -223,4 +225,6 @@ export default function Footer() {
       </div>
     </footer>
   );
-}
+});
+
+export default Footer;

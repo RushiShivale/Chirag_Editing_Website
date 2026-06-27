@@ -32,9 +32,9 @@
   --radius-lg: 16px;
   --radius-xl: 24px;
 
-  --shadow-gold: 0 0 40px rgba(212, 175, 55, 0.15);
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --shadow-gold: 0 0 20px rgba(212, 175, 55, 0.1);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
 
   --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -66,7 +66,6 @@ body {
   font-size: 16px;
   line-height: 1.6;
   overflow-x: hidden;
-  cursor: none;
 }
 
 /* Scrollbar */
@@ -98,7 +97,7 @@ img {
   height: auto;
 }
 
-button { cursor: none; }
+button { cursor: pointer; }
 
 /* Container Utility */
 .container {
@@ -226,6 +225,4 @@ img.lazy.loaded { opacity: 1; }
     --section-padding: 60px;
     --container-padding: 20px;
   }
-  body { cursor: auto; }
-  button { cursor: pointer; }
 }

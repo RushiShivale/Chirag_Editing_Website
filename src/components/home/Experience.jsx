@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import SectionHeader from '../ui/SectionHeader';
 import { process } from '../../data/services';
 
@@ -25,11 +24,7 @@ export default function Experience() {
           margin: '80px auto 0',
         }}>
           {/* Vertical connecting line */}
-          <motion.div
-            initial={{ scaleY: 0 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, ease: 'easeInOut', delay: 0.3 }}
+          <div
             style={{
               position: 'absolute',
               left: 'clamp(24px, 3vw, 39px)',
@@ -42,12 +37,8 @@ export default function Experience() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
             {process.map((step, i) => (
-              <motion.div
+              <div
                 key={step.step}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.6, delay: i * 0.15 }}
                 style={{
                   display: 'flex',
                   gap: 'clamp(24px, 4vw, 56px)',
@@ -58,10 +49,7 @@ export default function Experience() {
               >
                 {/* Step Number Circle */}
                 <div style={{ flexShrink: 0, position: 'relative', zIndex: 1 }}>
-                  <motion.div
-                    whileInView={{ scale: [0, 1.1, 1] }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: i * 0.15 + 0.2 }}
+                  <div
                     style={{
                       width: 'clamp(48px, 5vw, 80px)',
                       height: 'clamp(48px, 5vw, 80px)',
@@ -81,7 +69,7 @@ export default function Experience() {
                     }}>
                       {String(step.step).padStart(2, '0')}
                     </span>
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Content */}
@@ -106,7 +94,7 @@ export default function Experience() {
                     {step.desc}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

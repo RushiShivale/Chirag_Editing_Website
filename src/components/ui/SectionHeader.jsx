@@ -1,16 +1,17 @@
-import { motion } from 'framer-motion';
+import { memo } from 'react';
+import { m } from 'framer-motion';
 
 /**
  * SectionHeader — Consistent section title block
  */
-export default function SectionHeader({
+const SectionHeader = memo(({
   overline,
   title,
   subtitle,
   center = false,
   light = false,
   titleSize = 'default',
-}) {
+}) => {
   const titleSizes = {
     default: 'clamp(32px, 4vw, 52px)',
     sm: 'clamp(24px, 3vw, 36px)',
@@ -23,16 +24,16 @@ export default function SectionHeader({
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] } },
+    hidden: { opacity: 0, translateY: 24 },
+    visible: { opacity: 1, translateY: 0, transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] } },
   };
 
   return (
-    <motion.div
+    <m.div
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '-60px' }}
+      viewport={{ once: true, amount: 0.2 }}
       style={{
         textAlign: center ? 'center' : 'left',
         maxWidth: center ? '720px' : 'none',
@@ -40,7 +41,7 @@ export default function SectionHeader({
       }}
     >
       {overline && (
-        <motion.div
+        <m.div
           variants={itemVariants}
           style={{
             display: 'inline-flex',
@@ -58,10 +59,10 @@ export default function SectionHeader({
           <span style={{ width: '24px', height: '1px', background: 'var(--accent-gold)' }} />
           {overline}
           <span style={{ width: '24px', height: '1px', background: 'var(--accent-gold)' }} />
-        </motion.div>
+        </m.div>
       )}
 
-      <motion.h2
+      <m.h2
         variants={itemVariants}
         style={{
           fontFamily: 'Playfair Display, serif',
@@ -74,10 +75,10 @@ export default function SectionHeader({
         }}
       >
         {title}
-      </motion.h2>
+      </m.h2>
 
       {subtitle && (
-        <motion.p
+        <m.p
           variants={itemVariants}
           style={{
             fontFamily: 'Inter, sans-serif',
@@ -89,8 +90,12 @@ export default function SectionHeader({
           }}
         >
           {subtitle}
-        </motion.p>
+        </m.p>
       )}
-    </motion.div>
+    </m.div>
   );
-}
+});
+
+SectionHeader.displayName = 'SectionHeader';
+
+export default SectionHeader;

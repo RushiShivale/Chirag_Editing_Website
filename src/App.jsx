@@ -1,37 +1,19 @@
-import { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
-import { CssBaseline } from '@mui/material';
+import { Suspense, lazy } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { LazyMotion, domAnimation, MotionConfig } from 'framer-motion';
 
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import PageWrapper from './components/layout/PageWrapper';
-import Cursor from './components/ui/Cursor';
-import Loader from './components/ui/Loader';
 
-import Home from './pages/Home';
-import Portfolio from './pages/Portfolio';
-import Services from './pages/Services';
-import About from './pages/About';
-import TestimonialsPage from './pages/Testimonials';
-import Contact from './pages/Contact';
+const Home = lazy(() => import('./pages/Home'));
+const Portfolio = lazy(() => import('./pages/Portfolio'));
+const Services = lazy(() => import('./pages/Services'));
+const About = lazy(() => import('./pages/About'));
+const TestimonialsPage = lazy(() => import('./pages/Testimonials'));
+const Contact = lazy(() => import('./pages/Contact'));
 
-// MUI Dark Gold Theme
-const muiTheme = createTheme({
-  palette: {
-    mode: 'dark',
-    primary: { main: '#D4AF37', contrastText: '#050505' },
-    background: { default: '#050505', paper: '#111111' },
-    text: { primary: '#ffffff', secondary: '#b8b8b8' },
-  },
-  typography: {
-    fontFamily: 'Inter, system-ui, sans-serif',
-  },
-  shape: { borderRadius: 2 },
-  components: {
-    MuiCssBaseline: { styleOverrides: { body: { background: '#050505' } } },
-  },
-});
+
 
 // WhatsApp floating button
 function WhatsAppFloat() {
@@ -55,7 +37,6 @@ function WhatsAppFloat() {
         color: '#fff',
         textDecoration: 'none',
         transition: 'transform 0.25s ease, box-shadow 0.25s ease',
-        cursor: 'none',
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.transform = 'scale(1.1)';
@@ -73,39 +54,45 @@ function WhatsAppFloat() {
   );
 }
 
+// Simple fallback loader for Suspense
+function Loader() {
+  return (
+    <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#050505', color: '#d4af37', fontFamily: 'Inter, sans-serif', fontSize: '14px', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
+      Loading...
+    </div>
+  );
+}
+
 function AppContent() {
   return (
-    <>
-      <Cursor />
-      <Navbar />
-      <PageWrapper>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/portfolio" element={<Portfolio />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/testimonials" element={<TestimonialsPage />} />
-          <Route path="/contact" element={<Contact />} />
-          {/* 404 fallback */}
-          <Route path="*" element={<Home />} />
-        </Routes>
-      </PageWrapper>
-      <Footer />
-      <WhatsAppFloat />
-    </>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <Navbar />
+        <PageWrapper>
+          <Suspense fallback={<Loader />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/portfolio" element={<Portfolio />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/testimonials" element={<TestimonialsPage />} />
+              <Route path="/contact" element={<Contact />} />
+              {/* 404 fallback */}
+              <Route path="*" element={<Home />} />
+            </Routes>
+          </Suspense>
+        </PageWrapper>
+        <Footer />
+        <WhatsAppFloat />
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
-
   return (
-    <ThemeProvider theme={muiTheme}>
-      <CssBaseline />
-      <Router>
-        {loading && <Loader onComplete={() => setLoading(false)} />}
-        {!loading && <AppContent />}
-      </Router>
-    </ThemeProvider>
+    <Router>
+      <AppContent />
+    </Router>
   );
 }

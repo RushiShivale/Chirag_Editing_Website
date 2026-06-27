@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { FiArrowRight } from 'react-icons/fi';
 import SectionHeader from '../ui/SectionHeader';
 import { portfolioItems, portfolioCategories } from '../../data/portfolio';
@@ -22,7 +21,7 @@ export default function FeaturedWork() {
             title="Featured Stories"
             subtitle="A curated selection of our finest photography and films."
           />
-          <motion.div whileHover={{ x: 4 }}>
+          <div>
             <Link
               to="/portfolio"
               style={{
@@ -37,7 +36,7 @@ export default function FeaturedWork() {
             >
               View All <FiArrowRight />
             </Link>
-          </motion.div>
+          </div>
         </div>
 
         {/* Category Filters */}
@@ -53,7 +52,6 @@ export default function FeaturedWork() {
                 padding: '8px 20px',
                 borderRadius: '2px',
                 border: '1px solid',
-                cursor: 'none',
                 transition: 'all 0.25s ease',
                 background: activeCategory === cat.key ? 'var(--accent-gold)' : 'transparent',
                 borderColor: activeCategory === cat.key ? 'var(--accent-gold)' : 'var(--border-gold)',
@@ -71,19 +69,14 @@ export default function FeaturedWork() {
           columnGap: '16px',
         }}>
           {filtered.map((item, i) => (
-            <motion.div
+            <div
               key={item.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.6, delay: (i % 3) * 0.1 }}
               style={{
                 breakInside: 'avoid',
                 marginBottom: '16px',
                 position: 'relative',
                 overflow: 'hidden',
                 borderRadius: 'var(--radius-md)',
-                cursor: 'none',
               }}
               data-cursor-hover
             >
@@ -162,7 +155,7 @@ export default function FeaturedWork() {
               }}>
                 {item.label}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

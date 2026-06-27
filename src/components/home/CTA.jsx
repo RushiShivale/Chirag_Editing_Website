@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 
 export default function CTA() {
   return (
@@ -30,11 +29,7 @@ export default function CTA() {
 
       <div className="container" style={{ textAlign: 'center', position: 'relative' }}>
         {/* Overline */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        <div
           style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px',
             marginBottom: '32px',
@@ -50,14 +45,10 @@ export default function CTA() {
             Ready to Begin?
           </span>
           <span style={{ width: 40, height: 1, background: 'var(--accent-gold)' }} />
-        </motion.div>
+        </div>
 
         {/* Headline */}
-        <motion.h2
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.1 }}
+        <h2
           style={{
             fontFamily: 'Playfair Display, serif',
             fontSize: 'clamp(36px, 6vw, 80px)',
@@ -77,14 +68,10 @@ export default function CTA() {
           }}>
             Unforgettable
           </span>
-        </motion.h2>
+        </h2>
 
         {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+        <p
           style={{
             fontFamily: 'Cormorant Garamond, serif',
             fontSize: 'clamp(17px, 2vw, 22px)',
@@ -96,14 +83,10 @@ export default function CTA() {
           }}
         >
           Your story deserves to be told beautifully. Let's talk.
-        </motion.p>
+        </p>
 
         {/* Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.35 }}
+        <div
           style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}
         >
           <Link
@@ -163,7 +146,7 @@ export default function CTA() {
             </svg>
             WhatsApp Us
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

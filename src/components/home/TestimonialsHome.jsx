@@ -1,18 +1,22 @@
-import { useState } from 'react';
+import { useState, useCallback, memo } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { FiStar, FiChevronLeft, FiChevronRight, FiArrowRight } from 'react-icons/fi';
 import SectionHeader from '../ui/SectionHeader';
 import { testimonials } from '../../data/testimonials';
 
 const featured = testimonials.filter((t) => t.featured);
 
-export default function TestimonialsHome() {
+const TestimonialsHome = memo(function TestimonialsHome() {
   const [active, setActive] = useState(0);
   const current = featured[active];
 
-  const prev = () => setActive((a) => (a - 1 + featured.length) % featured.length);
-  const next = () => setActive((a) => (a + 1) % featured.length);
+  const next = useCallback(() => {
+    setActive((curr) => (curr === featured.length - 1 ? 0 : curr + 1));
+  }, []);
+
+  const prev = useCallback(() => {
+    setActive((curr) => (curr === 0 ? featured.length - 1 : curr - 1));
+  }, []);
 
   return (
     <section className="section" id="testimonials-preview" style={{ background: 'var(--bg-primary)' }}>
@@ -49,13 +53,8 @@ export default function TestimonialsHome() {
           className="testimonial-grid"
         >
           {/* Quote side */}
-          <AnimatePresence mode="wait">
-            <motion.div
+                      <div
               key={active}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 20 }}
-              transition={{ duration: 0.4 }}
             >
               {/* Stars */}
               <div style={{ display: 'flex', gap: '4px', marginBottom: '24px' }}>
@@ -95,9 +94,10 @@ export default function TestimonialsHome() {
                   border: '2px solid var(--border-gold)',
                   flexShrink: 0,
                 }}>
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={current.avatar}
                     alt={current.name}
+                    width="100" height="100"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 </div>
@@ -118,17 +118,11 @@ export default function TestimonialsHome() {
                   </div>
                 </div>
               </div>
-            </motion.div>
-          </AnimatePresence>
-
+            </div>
+          
           {/* Image side */}
-          <AnimatePresence mode="wait">
-            <motion.div
+                      <div
               key={`img-${active}`}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.04 }}
-              transition={{ duration: 0.4 }}
               style={{
                 borderRadius: 'var(--radius-lg)',
                 overflow: 'hidden',
@@ -136,14 +130,14 @@ export default function TestimonialsHome() {
                 border: '1px solid var(--border-gold)',
               }}
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={current.avatar}
                 alt={current.name}
+                width="800" height="600"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
-            </motion.div>
-          </AnimatePresence>
-        </div>
+            </div>
+                  </div>
 
         {/* Navigation + Indicators */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
@@ -151,6 +145,7 @@ export default function TestimonialsHome() {
             <button
               key={i}
               onClick={fn}
+              aria-label={i === 0 ? 'Previous Testimonial' : 'Next Testimonial'}
               style={{
                 width: 48, height: 48,
                 border: '1px solid var(--border-gold)',
@@ -159,7 +154,6 @@ export default function TestimonialsHome() {
                 color: 'var(--accent-gold)',
                 fontSize: '18px',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                cursor: 'none',
                 transition: 'all 0.2s ease',
               }}
               onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--accent-gold)'; e.currentTarget.style.color = '#050505'; }}
@@ -181,7 +175,6 @@ export default function TestimonialsHome() {
                   borderRadius: 4,
                   background: i === active ? 'var(--accent-gold)' : 'var(--border-gold)',
                   border: 'none',
-                  cursor: 'none',
                   transition: 'all 0.3s ease',
                   padding: 0,
                 }}
@@ -213,4 +206,6 @@ export default function TestimonialsHome() {
       `}</style>
     </section>
   );
-}
+});
+
+export default TestimonialsHome;

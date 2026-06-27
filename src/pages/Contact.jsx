@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useCallback, memo } from 'react';
 import { FiPhone, FiMail, FiMapPin, FiInstagram, FiYoutube, FiFacebook, FiSend, FiCheck } from 'react-icons/fi';
 import SectionHeader from '../components/ui/SectionHeader';
 
@@ -29,22 +28,22 @@ const inputStyle = {
   boxSizing: 'border-box',
 };
 
-export default function Contact() {
+const Contact = memo(function Contact() {
   const [form, setForm] = useState({
     name: '', email: '', phone: '', eventType: '', date: '', message: '',
   });
   const [submitted, setSubmitted] = useState(false);
   const [focused, setFocused] = useState('');
 
-  const handleChange = (e) => {
+  const handleChange = useCallback((e) => {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
-  };
+  }, []);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = useCallback((e) => {
     e.preventDefault();
     // In a real project, this would call an API
     setSubmitted(true);
-  };
+  }, []);
 
   return (
     <>
@@ -66,7 +65,7 @@ export default function Contact() {
       </section>
 
       {/* Main Contact */}
-      <section style={{ background: 'var(--bg-surface)', padding: '0 0 120px' }}>
+      <section style={{ background: 'var(--bg-surface)', padding: '20px 0 120px' }}>
         <div className="container">
           <div style={{
             display: 'grid',
@@ -85,13 +84,10 @@ export default function Contact() {
                   { icon: FiMail, label: 'Email', value: 'hello@chiragediting.com', href: 'mailto:hello@chiragediting.com' },
                   { icon: FiMapPin, label: 'Location', value: 'Your City, India', href: '#' },
                 ].map(({ icon: Icon, label, value, href }) => (
-                  <motion.a
+                  <a
                     key={label}
                     href={href}
-                    initial={{ opacity: 0, x: -16 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
+                    aria-label={`Contact via ${label}`}
                     style={{
                       display: 'flex', alignItems: 'center', gap: '16px',
                       padding: '20px 24px',
@@ -130,7 +126,7 @@ export default function Contact() {
                         {value}
                       </div>
                     </div>
-                  </motion.a>
+                  </a>
                 ))}
               </div>
 
@@ -163,6 +159,7 @@ export default function Contact() {
                 href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20would%20like%20to%20book%20Chirag%20Editings%20for%20my%20event"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Contact us on WhatsApp"
                 style={{
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px',
                   width: '100%',
@@ -187,7 +184,7 @@ export default function Contact() {
               {/* Social Links */}
               <div style={{ display: 'flex', gap: '12px' }}>
                 {[
-                  { icon: FiInstagram, href: 'https://instagram.com/chiragediting', label: 'Instagram' },
+                  { icon: FiInstagram, href: 'https://www.instagram.com/chirageditings?igsh=MTgwMnhsZnRydmxjeg%3D%3D&utm_source=qr', label: 'Instagram' },
                   { icon: FiYoutube, href: 'https://youtube.com/@chiragediting', label: 'YouTube' },
                   { icon: FiFacebook, href: 'https://facebook.com/chiragediting', label: 'Facebook' },
                 ].map(({ icon: Icon, href, label }) => (
@@ -216,11 +213,7 @@ export default function Contact() {
             </div>
 
             {/* Right: Form */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
+            <div
               style={{
                 background: 'var(--bg-card)',
                 border: '1px solid var(--border-gold)',
@@ -229,9 +222,7 @@ export default function Contact() {
               }}
             >
               {submitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                <div
                   style={{ textAlign: 'center', padding: '48px 0' }}
                 >
                   <div style={{
@@ -257,7 +248,7 @@ export default function Contact() {
                   }}>
                     Thank you for reaching out. We'll respond within 24 hours. Looking forward to creating something unforgettable together!
                   </p>
-                </motion.div>
+                </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate>
                   <h3 style={{
@@ -356,7 +347,6 @@ export default function Contact() {
                         style={{
                           ...inputStyle,
                           borderColor: focused === 'eventType' ? 'var(--accent-gold)' : 'var(--border-subtle)',
-                          cursor: 'none',
                         }}
                       >
                         <option value="">Select a service</option>
@@ -418,10 +408,8 @@ export default function Contact() {
                     />
                   </div>
 
-                  <motion.button
+                  <button
                     type="submit"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
                     style={{
                       width: '100%',
                       display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px',
@@ -431,7 +419,6 @@ export default function Contact() {
                       color: '#050505', background: 'var(--accent-gold)',
                       border: 'none', borderRadius: 'var(--radius-md)',
                       padding: '18px',
-                      cursor: 'none',
                       transition: 'background 0.2s ease',
                     }}
                     onMouseEnter={(e) => e.currentTarget.style.background = 'var(--accent-gold-light)'}
@@ -439,10 +426,10 @@ export default function Contact() {
                   >
                     <FiSend />
                     Send Inquiry
-                  </motion.button>
+                  </button>
                 </form>
               )}
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -456,4 +443,6 @@ export default function Contact() {
       `}</style>
     </>
   );
-}
+});
+
+export default Contact;

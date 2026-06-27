@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { FiStar } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import SectionHeader from '../components/ui/SectionHeader';
@@ -58,13 +57,9 @@ export default function Testimonials() {
             columns: '2 360px',
             columnGap: '24px',
           }}>
-            {testimonials.map((t, i) => (
-              <motion.div
+            {testimonials.map((t) => (
+              <div
                 key={t.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.6, delay: (i % 2) * 0.1 }}
                 style={{
                   breakInside: 'avoid',
                   marginBottom: '24px',
@@ -73,7 +68,6 @@ export default function Testimonials() {
                   borderRadius: 'var(--radius-lg)',
                   padding: '36px',
                   transition: 'border-color 0.3s ease, transform 0.3s ease',
-                  cursor: 'none',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = 'var(--border-gold)';
@@ -124,7 +118,7 @@ export default function Testimonials() {
                     border: '1.5px solid var(--border-gold)',
                     flexShrink: 0,
                   }}>
-                    <img
+                    <img loading="lazy"
                       src={t.avatar}
                       alt={t.name}
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -147,7 +141,7 @@ export default function Testimonials() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

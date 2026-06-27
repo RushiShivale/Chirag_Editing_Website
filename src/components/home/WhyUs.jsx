@@ -1,7 +1,8 @@
-import { motion } from 'framer-motion';
+import { memo } from 'react';
 import {
   FiAperture, FiFilm, FiTool, FiZap, FiWind, FiStar
 } from 'react-icons/fi';
+import { m } from 'framer-motion';
 import SectionHeader from '../ui/SectionHeader';
 
 const reasons = [
@@ -38,15 +39,15 @@ const reasons = [
 ];
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, translateY: 30 },
   visible: (i) => ({
     opacity: 1,
-    y: 0,
+    translateY: 0,
     transition: { duration: 0.6, delay: i * 0.1, ease: [0.25, 0.46, 0.45, 0.94] },
   }),
 };
 
-export default function WhyUs() {
+const WhyUs = memo(() => {
   return (
     <section
       className="section"
@@ -68,23 +69,22 @@ export default function WhyUs() {
           marginTop: '64px',
         }}>
           {reasons.map((reason, i) => (
-            <motion.div
-              key={reason.title}
+            <m.div
               custom={i}
               variants={cardVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, margin: '-40px' }}
-              whileHover={{ y: -6, transition: { duration: 0.3 } }}
+              viewport={{ once: true, amount: 0.2 }}
+              key={reason.title}
               style={{
                 background: 'var(--bg-card)',
                 border: '1px solid var(--border-subtle)',
                 borderRadius: 'var(--radius-lg)',
                 padding: '36px 32px',
-                cursor: 'none',
                 transition: 'border-color 0.3s ease, box-shadow 0.3s ease',
                 position: 'relative',
                 overflow: 'hidden',
+                willChange: 'transform, opacity',
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = 'var(--border-gold)';
@@ -136,10 +136,14 @@ export default function WhyUs() {
               }}>
                 {reason.desc}
               </p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
     </section>
   );
-}
+});
+
+WhyUs.displayName = 'WhyUs';
+
+export default WhyUs;

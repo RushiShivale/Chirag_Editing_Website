@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FiCamera, FiFilm, FiMapPin } from 'react-icons/fi';
+import { memo } from 'react';
 import SectionHeader from '../components/ui/SectionHeader';
 import AnimatedCounter from '../components/ui/AnimatedCounter';
 import { stats, awards } from '../data/testimonials';
@@ -18,7 +18,7 @@ const locations = [
   'Mumbai', 'Pune', 'Bangalore', 'Delhi', 'Goa', 'Udaipur', 'Hyderabad', 'Chennai', 'Jaipur', 'Coorg', 'Lonavala', 'Worldwide'
 ];
 
-export default function About() {
+const About = memo(function About() {
   return (
     <>
       {/* Hero */}
@@ -31,7 +31,7 @@ export default function About() {
       }}>
         <div style={{
           position: 'absolute', inset: 0,
-          backgroundImage: 'url(/images/about_bg.jpg)',
+          backgroundImage: 'url(/images/about_bg.webp)',
           backgroundSize: 'cover', backgroundPosition: 'center',
           opacity: 0.12,
         }} />
@@ -62,11 +62,7 @@ export default function About() {
           className="founder-grid"
           >
             {/* Founder Image */}
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+            <div
               style={{ position: 'relative' }}
             >
               <div style={{
@@ -74,9 +70,10 @@ export default function About() {
                 aspectRatio: '3/4',
                 border: '1px solid var(--border-gold)',
               }}>
-                <img
-                  src="/images/founder.jpg"
+                <img loading="lazy" decoding="async"
+                  src="/images/founder.webp"
                   alt="Chirag — Founder & Lead Photographer"
+                  width="600" height="800"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
               </div>
@@ -104,14 +101,10 @@ export default function About() {
                   Years Experience
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Story */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+            <div
             >
               <span style={{
                 fontFamily: 'Inter, sans-serif',
@@ -179,7 +172,7 @@ export default function About() {
                   Book a Call
                 </Link>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -239,13 +232,9 @@ export default function About() {
                 label: 'Our Mission',
                 text: 'To approach every project with the belief that your story is the most important story in the world, and to capture it with the artistry, intention, and emotion it deserves.',
               },
-            ].map(({ label, text }, i) => (
-              <motion.div
+            ].map(({ label, text }) => (
+              <div
                 key={label}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.15 }}
                 style={{
                   padding: '48px', border: '1px solid var(--border-gold)',
                   borderRadius: 'var(--radius-lg)',
@@ -274,7 +263,7 @@ export default function About() {
                 }}>
                   {text}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -294,13 +283,9 @@ export default function About() {
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
             gap: '16px', marginTop: '64px',
           }}>
-            {gear.map((item, i) => (
-              <motion.div
+            {gear.map((item) => (
+              <div
                 key={item.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
                 style={{
                   padding: '28px',
                   border: '1px solid var(--border-subtle)',
@@ -326,7 +311,7 @@ export default function About() {
                 }}>
                   {item.type}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -341,12 +326,8 @@ export default function About() {
             gap: '16px', marginTop: '56px',
           }}>
             {awards.map((award, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, scale: 0.96 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
                 style={{
                   padding: '32px',
                   border: '1px solid var(--border-gold)',
@@ -377,7 +358,7 @@ export default function About() {
                 }}>
                   {award.org}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -429,4 +410,6 @@ export default function About() {
       `}</style>
     </>
   );
-}
+});
+
+export default About;

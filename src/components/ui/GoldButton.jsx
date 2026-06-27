@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 
 /**
  * GoldButton — Primary CTA component
@@ -30,7 +29,6 @@ export default function GoldButton({
     textTransform: 'uppercase',
     border: 'none',
     borderRadius: '2px',
-    cursor: 'none',
     position: 'relative',
     overflow: 'hidden',
     textDecoration: 'none',
@@ -59,9 +57,7 @@ export default function GoldButton({
   const Component = Tag || (href ? 'a' : 'button');
 
   return (
-    <motion.div style={{ display: 'inline-block' }}
-      whileHover={{ scale: 1.03 }}
-      whileTap={{ scale: 0.97 }}
+    <div style={{ display: 'inline-block' }}
     >
       <Component
         href={href}
@@ -79,6 +75,6 @@ export default function GoldButton({
         }} className="btn-shimmer" />
         <span style={{ position: 'relative', zIndex: 1 }}>{children}</span>
       </Component>
-    </motion.div>
+    </div>
   );
 }

@@ -1,11 +1,10 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { FiCheck, FiChevronDown } from 'react-icons/fi';
 import SectionHeader from '../components/ui/SectionHeader';
 import { services, process, faqs } from '../data/services';
 
-export default function Services() {
+const Services = memo(function Services() {
   const [activeService, setActiveService] = useState(0);
   const [openFaq, setOpenFaq] = useState(null);
 
@@ -56,7 +55,6 @@ export default function Services() {
                   borderBottom: '2px solid',
                   borderBottomColor: activeService === i ? 'var(--accent-gold)' : 'transparent',
                   color: activeService === i ? 'var(--accent-gold)' : 'var(--text-muted)',
-                  cursor: 'none',
                   whiteSpace: 'nowrap',
                   transition: 'all 0.25s ease',
                 }}
@@ -67,13 +65,8 @@ export default function Services() {
           </div>
 
           {/* Service Detail */}
-          <AnimatePresence mode="wait">
-            <motion.div
+                      <div
               key={activeService}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.4 }}
               style={{
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr',
@@ -195,15 +188,15 @@ export default function Services() {
                 border: '1px solid var(--border-gold)',
                 aspectRatio: '4/3',
               }}>
-                <img
+                <img loading="lazy" decoding="async"
                   src={current.image}
                   alt={current.title}
+                  width="800" height="600"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
               </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
+            </div>
+                  </div>
       </section>
 
       {/* Process */}
@@ -221,13 +214,9 @@ export default function Services() {
             gap: '24px',
             marginTop: '64px',
           }}>
-            {process.map((step, i) => (
-              <motion.div
+            {process.map((step) => (
+              <div
                 key={step.step}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
                 style={{
                   padding: '32px 24px',
                   border: '1px solid var(--border-subtle)',
@@ -258,7 +247,7 @@ export default function Services() {
                 }}>
                   {step.desc}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -275,12 +264,8 @@ export default function Services() {
           />
           <div style={{ marginTop: '64px', display: 'flex', flexDirection: 'column', gap: '0' }}>
             {faqs.map((faq, i) => (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
                 style={{
                   borderBottom: '1px solid var(--border-subtle)',
                 }}
@@ -292,7 +277,7 @@ export default function Services() {
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                     padding: '24px 0',
                     background: 'none', border: 'none',
-                    cursor: 'none', textAlign: 'left',
+                    textAlign: 'left',
                     gap: '16px',
                   }}
                 >
@@ -304,22 +289,15 @@ export default function Services() {
                   }}>
                     {faq.q}
                   </span>
-                  <motion.div
-                    animate={{ rotate: openFaq === i ? 180 : 0 }}
-                    transition={{ duration: 0.25 }}
+                  <div
                     style={{ flexShrink: 0 }}
                   >
                     <FiChevronDown style={{ color: 'var(--accent-gold)', fontSize: '20px' }} />
-                  </motion.div>
+                  </div>
                 </button>
 
-                <AnimatePresence>
-                  {openFaq === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+                                  {openFaq === i && (
+                    <div
                       style={{ overflow: 'hidden' }}
                     >
                       <p style={{
@@ -330,10 +308,9 @@ export default function Services() {
                       }}>
                         {faq.a}
                       </p>
-                    </motion.div>
+                    </div>
                   )}
-                </AnimatePresence>
-              </motion.div>
+                              </div>
             ))}
           </div>
         </div>
@@ -346,4 +323,6 @@ export default function Services() {
       `}</style>
     </>
   );
-}
+});
+
+export default Services;

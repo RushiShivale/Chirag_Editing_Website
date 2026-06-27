@@ -9,7 +9,7 @@ export const services = [
     shortDesc: 'Timeless images that capture the emotion, beauty, and magic of your wedding day.',
     description:
       'Our wedding photography is more than clicking pictures — it is storytelling through light, composition, and emotion. We blend photojournalistic candor with artistic portraiture to deliver a complete visual narrative of your day.',
-    image: '/images/portfolio/wedding_1.jpg',
+    image: '/images/portfolio/wedding_1.webp',
     color: '#d4af37',
     included: [
       'Full-day coverage (12 hours)',
@@ -30,7 +30,7 @@ export const services = [
     shortDesc: 'Hollywood-grade cinematic wedding films that you will treasure for generations.',
     description:
       'Crafted like a short film, our wedding cinematography captures the raw emotions, vows, laughter, and tears with cinematic precision. From the 3-minute highlight reel to the full feature film, every cut is intentional.',
-    image: '/images/portfolio/wedding_2.jpg',
+    image: '/images/portfolio/wedding_2.webp',
     color: '#c0a030',
     included: [
       'Full-day videography (12 hours)',
@@ -51,7 +51,7 @@ export const services = [
     shortDesc: 'Romantic, editorial-style pre-wedding sessions at stunning locations.',
     description:
       'Our pre-wedding sessions are designed to tell the unique story of your relationship — your inside jokes, your chemistry, your love — in stunning visual poetry. We travel to the most beautiful locations to create images worthy of a magazine.',
-    image: '/images/portfolio/prewedding_1.jpg',
+    image: '/images/portfolio/prewedding_1.webp',
     color: '#d4af37',
     included: [
       '4–6 hour dedicated session',
@@ -72,7 +72,7 @@ export const services = [
     shortDesc: 'Licensed drone pilots capturing your venue and moments from the sky.',
     description:
       'Add a dramatic cinematic dimension to your wedding coverage with our licensed drone cinematography. From sweeping aerial vistas to intimate flyovers, our drone footage transforms your wedding film into an epic production.',
-    image: '/images/portfolio/drone_1.jpg',
+    image: '/images/portfolio/drone_1.webp',
     color: '#b8962e',
     included: [
       'Licensed & insured drone pilots',
@@ -93,7 +93,7 @@ export const services = [
     shortDesc: 'High-impact photography and videography for brands that demand excellence.',
     description:
       'We bring the same cinematic excellence to commercial projects — product campaigns, corporate events, brand films, and executive portraits. Our commercial work is featured by leading brands across India.',
-    image: '/images/portfolio/commercial_1.jpg',
+    image: '/images/portfolio/commercial_1.webp',
     color: '#d4af37',
     included: [
       'Creative direction & concept',
@@ -114,7 +114,7 @@ export const services = [
     shortDesc: 'Scroll-stopping visual content engineered for Instagram, YouTube, and beyond.',
     description:
       'In the age of visual social media, your content is your brand. We create high-quality, on-brand content designed specifically for your social platforms — reels, stories, posts, and short-form videos that grow your audience.',
-    image: '/images/portfolio/events_1.jpg',
+    image: '/images/portfolio/events_1.webp',
     color: '#c0a030',
     included: [
       'Platform-specific content strategy',

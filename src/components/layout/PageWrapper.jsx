@@ -1,14 +1,14 @@
-import { useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, memo } from 'react';
 import { useLocation } from 'react-router-dom';
+import { m, AnimatePresence } from 'framer-motion';
 
 const pageVariants = {
-  initial: { opacity: 0, y: 20 },
-  enter: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } },
-  exit: { opacity: 0, y: -10, transition: { duration: 0.3, ease: 'easeInOut' } },
+  initial: { opacity: 0, translateY: 20 },
+  enter: { opacity: 1, translateY: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } },
+  exit: { opacity: 0, translateY: -10, transition: { duration: 0.3, ease: 'easeInOut' } },
 };
 
-export default function PageWrapper({ children }) {
+const PageWrapper = memo(({ children }) => {
   const { pathname } = useLocation();
 
   // Scroll to top on route change
@@ -18,16 +18,20 @@ export default function PageWrapper({ children }) {
 
   return (
     <AnimatePresence mode="wait">
-      <motion.main
+      <m.main
         key={pathname}
-        variants={pageVariants}
         initial="initial"
         animate="enter"
         exit="exit"
-        style={{ minHeight: '100vh' }}
+        variants={pageVariants}
+        style={{ minHeight: '100vh', width: '100%' }}
       >
         {children}
-      </motion.main>
+      </m.main>
     </AnimatePresence>
   );
-}
+});
+
+PageWrapper.displayName = 'PageWrapper';
+
+export default PageWrapper;

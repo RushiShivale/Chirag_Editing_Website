@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { FiArrowRight } from 'react-icons/fi';
 import SectionHeader from '../ui/SectionHeader';
 import { services } from '../../data/services';
@@ -25,12 +24,8 @@ export default function ServicesHome() {
           overflow: 'hidden',
         }}>
           {services.map((svc, i) => (
-            <motion.div
+            <div
               key={svc.id}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
               style={{ position: 'relative', overflow: 'hidden' }}
               data-cursor-hover
             >
@@ -120,7 +115,7 @@ export default function ServicesHome() {
                   Learn More <FiArrowRight />
                 </Link>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { FiInstagram, FiPlus } from 'react-icons/fi';
 import SectionHeader from '../ui/SectionHeader';
 import { portfolioItems } from '../../data/portfolio';
@@ -6,9 +5,9 @@ import { portfolioItems } from '../../data/portfolio';
 // Use portfolio images to fill the 9-cell grid
 const igImages = [
   ...portfolioItems.map((p) => p.image),
-  '/images/portfolio/prewedding_1.jpg',
-  '/images/portfolio/drone_1.jpg',
-  '/images/portfolio/wedding_2.jpg',
+  '/images/portfolio/prewedding_1.webp',
+  '/images/portfolio/drone_1.webp',
+  '/images/portfolio/wedding_2.webp',
 ].slice(0, 9);
 
 export default function InstagramGrid() {
@@ -19,7 +18,7 @@ export default function InstagramGrid() {
     >
       <div className="container">
         <SectionHeader
-          overline="@chiragediting"
+          overline="@chirageditings"
           title="Follow Our Journey"
           subtitle="Behind the lens, between the frames — follow us for daily inspiration."
           center
@@ -35,21 +34,16 @@ export default function InstagramGrid() {
           overflow: 'hidden',
         }}>
           {igImages.map((src, i) => (
-            <motion.a
+            <a
               key={i}
-              href="https://instagram.com/chiragediting"
+              href="https://www.instagram.com/chirageditings?igsh=MTgwMnhsZnRydmxjeg%3D%3D&utm_source=qr"
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.07 }}
               style={{
                 position: 'relative',
                 overflow: 'hidden',
                 aspectRatio: '1',
                 display: 'block',
-                cursor: 'none',
               }}
               data-cursor-hover
             >
@@ -87,20 +81,16 @@ export default function InstagramGrid() {
                   <FiInstagram style={{ fontSize: '20px' }} />
                 </div>
               </div>
-            </motion.a>
+            </a>
           ))}
         </div>
 
         {/* Follow CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+        <div
           style={{ textAlign: 'center', marginTop: '40px' }}
         >
           <a
-            href="https://instagram.com/chiragediting"
+            href="https://www.instagram.com/chirageditings?igsh=MTgwMnhsZnRydmxjeg%3D%3D&utm_source=qr"
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -128,9 +118,9 @@ export default function InstagramGrid() {
             }}
           >
             <FiInstagram />
-            Follow @chiragediting
+            Follow @chirageditings
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

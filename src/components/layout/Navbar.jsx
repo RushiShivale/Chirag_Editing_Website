@@ -1,6 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, memo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX } from 'react-icons/fi';
 
 const navLinks = [
@@ -12,7 +11,7 @@ const navLinks = [
   { path: '/contact', label: 'Contact' },
 ];
 
-export default function Navbar() {
+const Navbar = memo(function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
@@ -34,10 +33,7 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+      <header
         style={{
           position: 'fixed',
           top: 0, left: 0, right: 0,
@@ -121,8 +117,7 @@ export default function Navbar() {
               >
                 {link.label}
                 {isActive && (
-                  <motion.span
-                    layoutId="nav-indicator"
+                  <span
                     style={{
                       position: 'absolute',
                       bottom: -4, left: 0, right: 0,
@@ -168,21 +163,15 @@ export default function Navbar() {
             color: 'var(--text-primary)',
             fontSize: '24px',
             padding: '4px',
-            cursor: 'none',
           }}
         >
           {mobileOpen ? <FiX /> : <FiMenu />}
         </button>
-      </motion.header>
+      </header>
 
       {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, x: '100%' }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: '100%' }}
-            transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
+              {mobileOpen && (
+          <div
             style={{
               position: 'fixed',
               inset: 0,
@@ -197,12 +186,9 @@ export default function Navbar() {
               padding: '80px 40px 40px',
             }}
           >
-            {navLinks.map((link, i) => (
-              <motion.div
+            {navLinks.map((link) => (
+              <div
                 key={link.path}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.07 + 0.1 }}
               >
                 <Link
                   to={link.path}
@@ -220,13 +206,10 @@ export default function Navbar() {
                 >
                   {link.label}
                 </Link>
-              </motion.div>
+              </div>
             ))}
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: navLinks.length * 0.07 + 0.1 }}
+            <div
               style={{ marginTop: '16px' }}
             >
               <Link
@@ -247,11 +230,10 @@ export default function Navbar() {
               >
                 Book Now
               </Link>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
-
+      
       <style>{`
         @media (max-width: 900px) {
           .desktop-nav { display: none !important; }
@@ -260,4 +242,6 @@ export default function Navbar() {
       `}</style>
     </>
   );
-}
+});
+
+export default Navbar;

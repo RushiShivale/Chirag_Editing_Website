@@ -1,5 +1,4 @@
 import { useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import Lightbox from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
 import { FiMaximize2 } from 'react-icons/fi';
@@ -34,7 +33,7 @@ export default function Portfolio() {
         {/* Subtle background pattern */}
         <div style={{
           position: 'absolute', inset: 0,
-          backgroundImage: `url(/images/hero_bg.jpg)`,
+          backgroundImage: `url(/images/hero_bg.webp)`,
           backgroundSize: 'cover',
           backgroundPosition: 'center top',
           opacity: 0.08,
@@ -65,10 +64,9 @@ export default function Portfolio() {
             marginBottom: '56px',
           }}>
             {portfolioCategories.map((cat) => (
-              <motion.button
+              <button
                 key={cat.key}
                 onClick={() => setActiveCategory(cat.key)}
-                whileTap={{ scale: 0.96 }}
                 style={{
                   fontFamily: 'Inter, sans-serif',
                   fontSize: '12px', fontWeight: 500,
@@ -76,7 +74,6 @@ export default function Portfolio() {
                   padding: '10px 24px',
                   borderRadius: '2px',
                   border: '1px solid',
-                  cursor: 'none',
                   transition: 'all 0.25s ease',
                   background: activeCategory === cat.key ? 'var(--accent-gold)' : 'transparent',
                   borderColor: activeCategory === cat.key ? 'var(--accent-gold)' : 'var(--border-gold)',
@@ -84,36 +81,27 @@ export default function Portfolio() {
                 }}
               >
                 {cat.label}
-              </motion.button>
+              </button>
             ))}
           </div>
 
           {/* Masonry Grid */}
-          <AnimatePresence mode="wait">
-            <motion.div
+                      <div
               key={activeCategory}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
               style={{
                 columns: '3 280px',
                 columnGap: '16px',
               }}
             >
               {filtered.map((item, i) => (
-                <motion.div
+                <div
                   key={item.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: i * 0.06 }}
                   style={{
                     breakInside: 'avoid',
                     marginBottom: '16px',
                     position: 'relative',
                     overflow: 'hidden',
                     borderRadius: 'var(--radius-md)',
-                    cursor: 'none',
                   }}
                   data-cursor-hover
                   onClick={() => openLightbox(i)}
@@ -165,11 +153,10 @@ export default function Portfolio() {
                       {item.label}
                     </span>
                   </div>
-                </motion.div>
+                </div>
               ))}
-            </motion.div>
-          </AnimatePresence>
-
+            </div>
+          
           {filtered.length === 0 && (
             <div style={{ textAlign: 'center', padding: '80px', color: 'var(--text-muted)' }}>
               <p>No items in this category yet. Check back soon!</p>

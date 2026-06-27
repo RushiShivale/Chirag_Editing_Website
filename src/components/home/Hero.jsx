@@ -1,20 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { FiPlay, FiArrowDown } from 'react-icons/fi';
 import AnimatedCounter from '../ui/AnimatedCounter';
 import { stats } from '../../data/testimonials';
 
 const headline = "Every Frame\nTells A Story";
 
 export default function Hero() {
-  const [loaded, setLoaded] = useState(false);
   const parallaxRef = useRef(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoaded(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -44,17 +36,23 @@ export default function Hero() {
       }}
     >
       {/* Background Image with Parallax */}
-      <div
+      {/* <img
         ref={parallaxRef}
+        src="/images/hero_bg.webp"
+        alt="Chirag Editings Hero Background"
+        fetchpriority="high"
+        loading="eager"
+        decoding="sync"
         style={{
           position: 'absolute',
           inset: '-10%',
-          backgroundImage: 'url(/images/hero_bg.jpg)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
+          width: '120%',
+          height: '120%',
+          objectFit: 'cover',
+          objectPosition: 'center',
           willChange: 'transform',
         }}
-      />
+      /> */}
 
       {/* Cinematic gradient overlays */}
       <div style={{
@@ -87,10 +85,7 @@ export default function Hero() {
         gap: '0',
       }}>
         {/* Overline */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={loaded ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.3 }}
+        <div
           style={{
             display: 'flex', alignItems: 'center', gap: '16px',
             marginBottom: '32px',
@@ -108,7 +103,7 @@ export default function Hero() {
             Premium Wedding Photography & Cinematography
           </span>
           <span style={{ width: 40, height: 1, background: 'var(--accent-gold)', opacity: 0.7 }} />
-        </motion.div>
+        </div>
 
         {/* Headline — line by line */}
         <h1 style={{
@@ -122,11 +117,8 @@ export default function Hero() {
           whiteSpace: 'pre-line',
         }}>
           {headline.split('\n').map((line, li) => (
-            <motion.span
+            <span
               key={li}
-              initial={{ opacity: 0, y: 40, rotateX: 20 }}
-              animate={loaded ? { opacity: 1, y: 0, rotateX: 0 } : {}}
-              transition={{ duration: 0.9, delay: 0.5 + li * 0.25, ease: [0.16, 1, 0.3, 1] }}
               style={{ display: 'block' }}
             >
               {li === 1 ? (
@@ -139,15 +131,12 @@ export default function Hero() {
                   {line}
                 </span>
               ) : line}
-            </motion.span>
+            </span>
           ))}
         </h1>
 
         {/* Subheadline */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={loaded ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 1.1 }}
+        <p
           style={{
             fontFamily: 'Cormorant Garamond, serif',
             fontSize: 'clamp(17px, 2.2vw, 24px)',
@@ -160,13 +149,10 @@ export default function Hero() {
           }}
         >
           Creating timeless photographs and cinematic films that preserve emotions forever.
-        </motion.p>
+        </p>
 
         {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={loaded ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 1.3 }}
+        <div
           style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}
         >
           <Link
@@ -209,14 +195,11 @@ export default function Hero() {
           >
             Book Your Date
           </Link>
-        </motion.div>
+        </div>
       </div>
 
       {/* Stats Bar */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={loaded ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.8, delay: 1.6 }}
+      <div
         style={{
           position: 'absolute',
           bottom: 0, left: 0, right: 0,
@@ -260,13 +243,10 @@ export default function Hero() {
             </div>
           ))}
         </div>
-      </motion.div>
+      </div>
 
       {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={loaded ? { opacity: 1 } : {}}
-        transition={{ delay: 2, duration: 0.5 }}
+      <div
         style={{
           position: 'absolute',
           right: 'clamp(20px, 3vw, 48px)',
@@ -294,7 +274,7 @@ export default function Hero() {
           background: 'linear-gradient(to bottom, var(--accent-gold), transparent)',
           animation: 'scrollBounce 2s ease-in-out infinite',
         }} />
-      </motion.div>
+      </div>
     </section>
   );
 }
