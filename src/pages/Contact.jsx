@@ -41,8 +41,7 @@ const Contact = memo(function Contact() {
 
   const handleSubmit = useCallback((e) => {
     e.preventDefault();
-    // In a real project, this would call an API
-    setSubmitted(true);
+    window.alert('Form is not working. The form is under maintenance. Kindly contact me directly on WhatsApp.');
   }, []);
 
   return (
@@ -80,9 +79,9 @@ const Contact = memo(function Contact() {
               {/* Quick info cards */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '40px' }}>
                 {[
-                  { icon: FiPhone, label: 'Call / WhatsApp', value: '+91 XXXXX XXXXX', href: 'tel:+91XXXXXXXXXX' },
-                  { icon: FiMail, label: 'Email', value: 'hello@chiragediting.com', href: 'mailto:hello@chiragediting.com' },
-                  { icon: FiMapPin, label: 'Location', value: 'Your City, India', href: '#' },
+                  { icon: FiPhone, label: 'Call / WhatsApp', value: '+91 80807 18020', href: 'tel:+918080718020' },
+                  { icon: FiMail, label: 'Email', value: 'chirag.editing@gmail.com', href: 'mailto:chirag.editing@gmail.com' },
+                  { icon: FiMapPin, label: 'Location', value: 'Pune, India', href: '#' },
                 ].map(({ icon: Icon, label, value, href }) => (
                   <a
                     key={label}
@@ -156,7 +155,7 @@ const Contact = memo(function Contact() {
 
               {/* WhatsApp CTA */}
               <a
-                href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20would%20like%20to%20book%20Chirag%20Editings%20for%20my%20event"
+                href="https://wa.me/8080718020?text=Hi,%20I%20would%20like%20to%20book%20Chirag%20Editings%20for%20my%20event"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contact us on WhatsApp"
@@ -184,9 +183,9 @@ const Contact = memo(function Contact() {
               {/* Social Links */}
               <div style={{ display: 'flex', gap: '12px' }}>
                 {[
-                  { icon: FiInstagram, href: 'https://www.instagram.com/chirageditings?igsh=MTgwMnhsZnRydmxjeg%3D%3D&utm_source=qr', label: 'Instagram' },
-                  { icon: FiYoutube, href: 'https://youtube.com/@chiragediting', label: 'YouTube' },
-                  { icon: FiFacebook, href: 'https://facebook.com/chiragediting', label: 'Facebook' },
+                  { icon: FiInstagram, href: 'https://www.instagram.com/chirageditings?igsh=MWxmZ2hnaDhpNmF6Mg==r', label: 'Instagram' },
+                  { icon: FiYoutube, href: 'https://youtube.com/@chirageditings1176', label: 'YouTube' },
+                  { icon: FiFacebook, href: 'https://www.instagram.com/chirageditings?igsh=MWxmZ2hnaDhpNmF6Mg==', label: 'Facebook' },
                 ].map(({ icon: Icon, href, label }) => (
                   <a
                     key={label}

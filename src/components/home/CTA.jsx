@@ -121,7 +121,7 @@ export default function CTA() {
           </Link>
 
           <a
-            href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20would%20like%20to%20discuss%20my%20wedding%20coverage%20with%20Chirag%20Editings"
+            href="https://wa.me/8080718020?text=Hi,%20I%20would%20like%20to%20discuss%20my%20Shoot%20coverage%20with%20Chirag%20Editings"
             target="_blank"
             rel="noopener noreferrer"
             id="cta-whatsapp"

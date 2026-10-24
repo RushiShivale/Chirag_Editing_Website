@@ -19,7 +19,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 function WhatsAppFloat() {
   return (
     <a
-      href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20would%20like%20to%20book%20Chirag%20Editings"
+      href="https://wa.me/8080718020?text=Hi,%20I%20would%20like%20to%20book%20Chirag%20Editings"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

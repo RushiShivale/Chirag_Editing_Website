@@ -148,9 +148,9 @@ const Footer = memo(function Footer() {
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {[
-                { icon: FiPhone, label: '+91 XXXXX XXXXX', href: 'tel:+91XXXXXXXXXX' },
-                { icon: FiMail, label: 'hello@chiragediting.com', href: 'mailto:hello@chiragediting.com' },
-                { icon: FiMapPin, label: 'Your City, India', href: '#' },
+                { icon: FiPhone, label: '+91 80807 18020', href: 'tel:+918080718020' },
+                { icon: FiMail, label: 'chirag.editing@gmail.com', href: 'mailto:chirag.editing@gmail.com' },
+                { icon: FiMapPin, label: 'Pune, India', href: '#' },
               ].map(({ icon: Icon, label, href }) => (
                 <a
                   key={label}
@@ -174,7 +174,7 @@ const Footer = memo(function Footer() {
 
             {/* WhatsApp CTA */}
             <a
-              href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20would%20like%20to%20book%20Chirag%20Editings"
+              href="https://wa.me/8080718020?text=Hi,%20I%20would%20like%20to%20book%20Chirag%20Editings"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Contact us on WhatsApp"
